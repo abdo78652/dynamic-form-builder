@@ -1,0 +1,526 @@
+{
+    "users": [
+        {
+            "id": "u_admin",
+            "name": "Taha Rangwala",
+            "email": "admin@its52.com",
+            "password": "ua@1234",
+            "role": "admin",
+            "itsId": "12345678",
+            "active": true,
+            "createdAt": "2026-01-05T09:00:00.000Z"
+        },
+        {
+            "id": "u_designer",
+            "name": "Shabbir Kapadia",
+            "email": "d1@its52.com",
+            "password": "ud1@1234",
+            "role": "designer",
+            "itsId": "21311234",
+            "active": true,
+            "createdAt": "2026-01-06T09:00:00.000Z"
+        },
+        {
+            "id": "u2_designer",
+            "name": "Sakina Tanawala",
+            "email": "d2@its52.com",
+            "password": "ud2@1234",
+            "role": "designer",
+            "itsId": "31311111",
+            "active": true,
+            "createdAt": "2026-01-07T08:00:00.000Z"
+        },
+        {
+            "id": "u_respondent",
+            "name": "Taher Kapdawala",
+            "email": "r1@its52.com",
+            "password": "u_res@1234",
+            "role": "respondent",
+            "itsId": "21211346",
+            "active": true,
+            "createdAt": "2026-01-08T09:00:00.000Z"
+        },
+        {
+            "id": "u2_respondent",
+            "name": "Fatema Bohra",
+            "email": "r2@its52.com",
+            "password": "u2_res@1234",
+            "role": "respondent",
+            "itsId": "43422322",
+            "active": true,
+            "createdAt": "2026-01-09T09:00:00.000Z"
+        },
+        {
+            "id": "u3_respondent",
+            "name": "Arwa Tinwala",
+            "email": "r3@its52.com",
+            "password": "u3_res@1234",
+            "role": "respondent",
+            "itsId": "12367964",
+            "active": true,
+            "createdAt": "2026-01-10T09:00:00.000Z"
+        }
+    ],
+    "forms": [
+        {
+            "id": "form_miqaat_event",
+            "title": "Miqaat Registration",
+            "description": "Register for the upcoming Miqaat. One registration per ITS ID.",
+            "status": "published",
+            "createdBy": "u_designer",
+            "createdAt": "2026-11-09T05:00:00.000Z",
+            "updatedAt": "2026-11-18T05:27:00.000Z",
+            "publishedAt": "2026-11-18T05:27:00.000Z",
+            "fields": [
+                {
+                    "id": "ev_name",
+                    "type": "text",
+                    "label": "Full name",
+                    "placeholder": "e.g. Taha Rangwala",
+                    "validation": {
+                        "required": true,
+                        "minLength": 3,
+                        "maxLength": 80
+                    }
+                },
+                {
+                    "id": "ev_its",
+                    "type": "itsId",
+                    "label": "ITS ID",
+                    "placeholder": "8-digit ITS ID",
+                    "helpText": "Exactly 8 digits",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "ev_email",
+                    "type": "email",
+                    "label": "Email",
+                    "placeholder": "you@example.com",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "ev_mobile",
+                    "type": "mobile",
+                    "label": "Mobile",
+                    "placeholder": "Enter 10 digits number",
+                    "validation": {
+                        "required": false
+                    }
+                },
+                {
+                    "id": "ev_session",
+                    "type": "dropdown",
+                    "label": "Preferred session",
+                    "options": [
+                        "Morning",
+                        "Afternoon",
+                        "Evening"
+                    ],
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "ev_arrival",
+                    "type": "date",
+                    "label": "Arrival date",
+                    "validation": {}
+                },
+                {
+                    "id": "ev_notes",
+                    "type": "textarea",
+                    "label": "Anything else we should know?",
+                    "validation": {
+                        "maxLength": 500
+                    }
+                }
+            ]
+        },
+        {
+            "id": "form_feedback",
+            "title": "Service Feedback Survey",
+            "description": "Tell us about your experience. Questions adapt to your answers.",
+            "status": "published",
+            "createdBy": "u_designer",
+            "createdAt": "2026-11-14T04:35:00.000Z",
+            "updatedAt": "2026-11-25T05:28:00.000Z",
+            "publishedAt": "2026-11-25T05:28:00.000Z",
+            "fields": [
+                {
+                    "id": "fb_rating",
+                    "type": "rating",
+                    "label": "Overall, how satisfied are you?",
+                    "maxRating": 5,
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "fb_reason",
+                    "type": "textarea",
+                    "label": "What went wrong?",
+                    "helpText": "Required when you rate us below 3.",
+                    "validation": {},
+                    "requiredWhen": {
+                        "fieldId": "fb_rating",
+                        "operator": "lessThan",
+                        "value": "3"
+                    }
+                },
+                {
+                    "id": "fb_source",
+                    "type": "radio",
+                    "label": "How did you hear about us?",
+                    "options": [
+                        "Friend",
+                        "Social media",
+                        "Advertisement",
+                        "Other"
+                    ],
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "fb_source_other",
+                    "type": "text",
+                    "label": "Please specify",
+                    "validation": {
+                        "required": true
+                    },
+                    "showWhen": {
+                        "fieldId": "fb_source",
+                        "operator": "equals",
+                        "value": "Other"
+                    }
+                },
+                {
+                    "id": "fb_recommend",
+                    "type": "radio",
+                    "label": "Would you recommend us?",
+                    "options": [
+                        "Yes",
+                        "No"
+                    ],
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "fb_why_not",
+                    "type": "textarea",
+                    "label": "What would change your mind?",
+                    "validation": {},
+                    "showWhen": {
+                        "fieldId": "fb_recommend",
+                        "operator": "equals",
+                        "value": "No"
+                    }
+                },
+                {
+                    "id": "fb_topics",
+                    "type": "multiselect",
+                    "label": "Which services did you use?",
+                    "options": [
+                        "Registration",
+                        "Catering",
+                        "Transport",
+                        "Accommodation"
+                    ],
+                    "validation": {}
+                },
+                {
+                    "id": "fb_contact",
+                    "type": "checkbox",
+                    "label": "Follow-up",
+                    "options": [
+                        "You may contact me about my feedback"
+                    ],
+                    "validation": {}
+                },
+                {
+                    "id": "fb_email",
+                    "type": "email",
+                    "label": "Contact email",
+                    "validation": {
+                        "required": true
+                    },
+                    "showWhen": {
+                        "fieldId": "fb_contact",
+                        "operator": "isNotEmpty"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "form_census",
+            "title": "Family Census 2026",
+            "description": "Household details with one entry per family member.",
+            "status": "published",
+            "createdBy": "u_admin",
+            "createdAt": "2026-11-19T05:10:00.000Z",
+            "updatedAt": "2026-12-09T13:47:22.058Z",
+            "publishedAt": "2026-12-09T13:47:22.058Z",
+            "fields": [
+                {
+                    "id": "cs_head",
+                    "type": "text",
+                    "label": "Head of household",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "cs_its",
+                    "type": "itsId",
+                    "label": "Head ITS ID",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "cs_mobile",
+                    "type": "mobile",
+                    "label": "Contact mobile",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "cs_alt_mobile",
+                    "type": "mobile",
+                    "label": "Alt mobile",
+                    "validation": {
+                        "required": false
+                    }
+                },
+                {
+                    "id": "cs_address",
+                    "type": "textarea",
+                    "label": "Address",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "cs_members",
+                    "type": "group",
+                    "label": "Family members",
+                    "helpText": "Add everyone living in the household.",
+                    "validation": {
+                        "required": true
+                    },
+                    "children": [
+                        {
+                            "id": "m_name",
+                            "type": "text",
+                            "label": "Name",
+                            "validation": {
+                                "required": true
+                            }
+                        },
+                        {
+                            "id": "m_its",
+                            "type": "itsId",
+                            "label": "ITS ID",
+                            "validation": {}
+                        },
+                        {
+                            "id": "m_relation",
+                            "type": "dropdown",
+                            "label": "Relation",
+                            "options": [
+                                "Spouse",
+                                "Son",
+                                "Daughter",
+                                "Parent",
+                                "Other"
+                            ],
+                            "validation": {
+                                "required": true
+                            }
+                        },
+                        {
+                            "id": "m_dob",
+                            "type": "date",
+                            "label": "Date of birth",
+                            "validation": {}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "form_volunteer",
+            "title": "Volunteer Sign-up (draft)",
+            "description": "Not published yet: open it in the builder.",
+            "status": "draft",
+            "createdBy": "u_designer",
+            "createdAt": "2026-12-07T05:04:00.000Z",
+            "updatedAt": "2026-12-08T04:47:00.000Z",
+            "fields": [
+                {
+                    "id": "vo_name",
+                    "type": "text",
+                    "label": "Name",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "vo_its",
+                    "type": "itsId",
+                    "label": "ITS ID",
+                    "validation": {
+                        "required": true
+                    }
+                },
+                {
+                    "id": "vo_team",
+                    "type": "radio",
+                    "label": "Team",
+                    "options": [
+                        "Setup",
+                        "Kitchen",
+                        "Reception"
+                    ],
+                    "validation": {
+                        "required": true
+                    }
+                }
+            ]
+        }
+    ],
+    "submissions": [
+        {
+            "id": "sub_1",
+            "formId": "form_miqaat_event",
+            "submittedBy": "u_respondent",
+            "itsId": "21211346",
+            "submittedAt": "2026-11-20T06:15:00.000Z",
+            "answers": {
+                "ev_name": "Taher Kapdawala",
+                "ev_its": "21211346",
+                "ev_email": "r1@its52.com",
+                "ev_mobile": "9876543210",
+                "ev_session": "Morning",
+                "ev_arrival": "2026-12-20"
+            }
+        },
+        {
+            "id": "sub_2",
+            "formId": "form_miqaat_event",
+            "submittedBy": "u3_respondent",
+            "itsId": "12367964",
+            "submittedAt": "2026-11-22T11:40:00.000Z",
+            "answers": {
+                "ev_name": "Arwa Tinwala",
+                "ev_its": "12367964",
+                "ev_email": "r3@its52.com",
+                "ev_session": "Evening",
+                "ev_arrival": "2026-12-21",
+                "ev_notes": "Need wheelchair access at the entrance."
+            }
+        },
+        {
+            "id": "sub_3",
+            "formId": "form_feedback",
+            "submittedBy": "u_respondent",
+            "itsId": "21211346",
+            "submittedAt": "2026-11-27T09:05:00.000Z",
+            "answers": {
+                "fb_rating": "2",
+                "fb_reason": "The registration queue was very long.",
+                "fb_source": "Other",
+                "fb_source_other": "Community WhatsApp group",
+                "fb_recommend": "Yes",
+                "fb_topics": [
+                    "Registration",
+                    "Catering"
+                ],
+                "fb_contact": [
+                    "You may contact me about my feedback"
+                ],
+                "fb_email": "r1@its52.com"
+            }
+        },
+        {
+            "id": "sub_4",
+            "formId": "form_feedback",
+            "submittedBy": "u2_respondent",
+            "itsId": "43422322",
+            "submittedAt": "2026-12-02T14:30:00.000Z",
+            "answers": {
+                "fb_rating": "5",
+                "fb_source": "Friend",
+                "fb_recommend": "No",
+                "fb_why_not": "More parking spaces near the venue.",
+                "fb_topics": [
+                    "Transport"
+                ]
+            }
+        },
+        {
+            "id": "sub_5",
+            "formId": "form_census",
+            "submittedBy": "u2_respondent",
+            "itsId": "43422322",
+            "submittedAt": "2026-12-09T15:30:00.000Z",
+            "answers": {
+                "cs_head": "Fatema Bohra",
+                "cs_its": "43422322",
+                "cs_mobile": "9123456780",
+                "cs_address": "12 Saifee Mohalla, Pune",
+                "cs_members": [
+                    {
+                        "m_name": "Yusuf Bohra",
+                        "m_its": "43422323",
+                        "m_relation": "Spouse",
+                        "m_dob": "1985-04-12"
+                    },
+                    {
+                        "m_name": "Zainab Bohra",
+                        "m_relation": "Daughter",
+                        "m_dob": "2015-09-03"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "sub_6",
+            "formId": "form_census",
+            "submittedBy": "u3_respondent",
+            "itsId": "12367964",
+            "submittedAt": "2026-12-10T04:45:00.000Z",
+            "answers": {
+                "cs_head": "Arwa Tinwala",
+                "cs_its": "12367964",
+                "cs_mobile": "9988776655",
+                "cs_alt_mobile": "9988776600",
+                "cs_address": "Flat 4B, Burhani Nagar, Surat",
+                "cs_members": [
+                    {
+                        "m_name": "Mustafa Tinwala",
+                        "m_its": "12367965",
+                        "m_relation": "Spouse"
+                    },
+                    {
+                        "m_name": "Huzaifa Tinwala",
+                        "m_its": "12367966",
+                        "m_relation": "Son",
+                        "m_dob": "2018-01-20"
+                    },
+                    {
+                        "m_name": "Sakina Tinwala",
+                        "m_relation": "Parent",
+                        "m_dob": "1955-07-30"
+                    }
+                ]
+            }
+        }
+    ]
+}

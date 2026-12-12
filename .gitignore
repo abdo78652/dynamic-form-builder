@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+
+# test coverage
+coverage/
+
+# environment files
+.env
+.env.*
+
+# logs
+*.log
+npm-debug.log*
+
+# runtime database
+apps/backend/data/db.json
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+
+*.tsbuildinfo

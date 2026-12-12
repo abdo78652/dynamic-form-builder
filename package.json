@@ -1,0 +1,17 @@
+{
+  "name": "form-builder",
+  "version": "1.0.0",
+  "description": "Dynamic Form Builder: React + NestJS",
+  "scripts": {
+    "postinstall": "npm install --prefix apps/backend && npm install --prefix apps/frontend",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run start:dev --prefix apps/backend\" \"npm run dev --prefix apps/frontend\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

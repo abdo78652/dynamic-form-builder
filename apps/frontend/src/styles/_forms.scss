@@ -1,0 +1,66 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+
+    label {
+        color: var(--color-label);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    input:not([type='radio']):not([type='checkbox']),
+    select,
+    textarea {
+        padding: 14px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font: inherit;
+        transition: border-color 0.15s, box-shadow 0.15s;
+
+        &::placeholder {
+            color: var(--color-muted);
+            opacity: 0.8;
+        }
+
+        &:hover {
+            border-color: var(--color-border-strong);
+        }
+
+        &:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-soft);
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--color-danger);
+
+            &:focus {
+                box-shadow: 0 0 0 3px var(--color-danger-soft);
+            }
+        }
+    }
+
+    &__hint {
+        font-size: 0.875rem;
+        color: var(--color-muted);
+    }
+
+    &__error {
+        font-size: 0.875rem;
+        color: var(--color-danger);
+        margin: 0;
+    }
+}
+
+.error-text {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+}

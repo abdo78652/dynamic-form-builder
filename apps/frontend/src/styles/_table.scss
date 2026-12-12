@@ -1,0 +1,148 @@
+.page-header--with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 8px;
+
+    &__search {
+        flex: 1;
+        min-width: 220px;
+        max-width: 420px;
+    }
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--color-border);
+        white-space: nowrap;
+    }
+
+    th {
+        color: var(--color-label);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    tbody tr:hover {
+        background: var(--color-surface-warm);
+    }
+
+    &__actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+}
+
+.btn--small {
+    padding: 4px 14px;
+    font-size: 0.875rem;
+}
+
+.dialog {
+    width: min(520px, calc(100% - 32px));
+    border: none;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(16, 32, 31, 0.25);
+
+    &::backdrop {
+        background: rgba(16, 32, 31, 0.45);
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 8px;
+    }
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+
+    input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--color-primary);
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.toolbar {
+    align-items: flex-end;
+
+    .field {
+        margin-bottom: 12px;
+    }
+
+    &--between {
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__buttons {
+        display: flex;
+        gap: 8px;
+    }
+}
+
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.answers {
+    margin: 16px 0;
+
+    &__item {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    dt {
+        color: var(--color-label);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    dd {
+        margin: 4px 0 0;
+        white-space: pre-line;
+    }
+}
