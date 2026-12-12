@@ -159,10 +159,10 @@ a repeatable group is a list of rows.
   "itsId": "43422322",
   "submittedAt": "2026-12-09T15:30:00.000Z",
   "answers": {
-    "cs_head": "Fatema Bohra",
+    "cs_head": "User 1",
     "cs_members": [
-      { "m_name": "Yusuf Bohra", "m_relation": "Spouse" },
-      { "m_name": "Zainab Bohra", "m_relation": "Daughter" }
+      { "m_name": "User 2", "m_relation": "Spouse" },
+      { "m_name": "User 3", "m_relation": "Daughter" }
     ]
   }
 }
